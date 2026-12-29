@@ -5,7 +5,7 @@ import { useLocalize } from '~/hooks';
 import { cn } from '~/utils';
 
 /** Served with the app; shown when no logo is configured or the configured one fails to load. */
-export const DEFAULT_LOGO = 'assets/logo.svg';
+export const DEFAULT_LOGO = 'assets/xfrogz.svg';
 
 type LogoProps = {
   className?: string;
@@ -16,7 +16,7 @@ type LogoProps = {
 };
 
 /**
- * The LibreChat logo, as the deployment configured it (`interface.logo`, or `APP_LOGO_URL` and
+ * The xfrogz logo, as the deployment configured it (`interface.logo`, or `APP_LOGO_URL` and
  * `APP_LOGO_DARK_URL`). Every place the logo sits renders this, so a new one honors the setting
  * without reading the config itself.
  */
@@ -31,12 +31,15 @@ export default function Logo({ className, alt, titleFallback = false }: LogoProp
   const dark = useAuthImage(logo?.darkUrl);
   const bundled = useAuthImage(DEFAULT_LOGO);
 
-  const title = config?.appTitle?.trim() || 'LibreChat';
+  const title = config?.appTitle?.trim() || 'xfrogz';
   const label = alt ?? localize('com_ui_logo', { 0: title });
   const [baseId, base] = light.showImage
     ? (['light', light] as const)
     : (['bundled', bundled] as const);
   const showDark = dark.showImage;
+  /* The bundled logo is a black mark, so dark mode inverts it to white. */
+  const bundledMode = base.src === DEFAULT_LOGO ? 'dark:invert' : undefined;
+  const baseMode = showDark ? 'dark:hidden' : bundledMode;
   const image = (id: string, state: AuthImageState, mode?: string) => (
     <img
       key={id}
@@ -52,7 +55,7 @@ export default function Logo({ className, alt, titleFallback = false }: LogoProp
      image stays in dark mode whatever happens to the light one. */
   return (
     <>
-      {base.showImage && image(baseId, base, showDark ? 'dark:hidden' : undefined)}
+      {base.showImage && image(baseId, base, baseMode)}
       {!base.showImage && titleFallback && (
         <span
           role="img"

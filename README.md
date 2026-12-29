@@ -1,10 +1,13 @@
 <p align="center">
-  <a href="https://librechat.ai">
-    <img src="client/public/assets/logo.svg" height="256">
-  </a>
-  <h1 align="center">
-    <a href="https://librechat.ai">LibreChat</a>
-  </h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="client/public/assets/icon-192x192.png">
+    <img src="client/public/assets/xfrogz.svg" height="192" alt="xfrogz logo">
+  </picture>
+  <h1 align="center">xfrogz</h1>
+</p>
+
+<p align="center">
+  A fork of <a href="https://librechat.ai">LibreChat</a>. The documentation below comes from LibreChat.
 </p>
 
 <p align="center">

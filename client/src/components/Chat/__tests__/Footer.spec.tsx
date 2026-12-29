@@ -19,12 +19,10 @@ jest.mock('~/hooks', () => ({
 }));
 
 describe('Footer', () => {
-  test('opens the default LibreChat site link in a new tab', () => {
+  test('names xfrogz without a site link by default', () => {
     render(<Footer startupConfig={null} />);
-    const link = screen.getByRole('link', { name: /LibreChat/ });
-    expect(link).toHaveAttribute('href', 'https://librechat.ai');
-    expect(link).toHaveAttribute('target', '_blank');
-    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(screen.getByText(/^xfrogz .* - Every AI for Everyone\.$/)).toBeInTheDocument();
+    expect(screen.queryByRole('link')).toBeNull();
   });
 
   test('opens custom footer markdown links in a new tab', () => {

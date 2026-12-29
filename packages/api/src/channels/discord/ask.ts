@@ -115,7 +115,7 @@ export function discordAskAnswer(
   attachmentLimit: number = 1024 * 1024,
 ): { content: string; attachment?: string } {
   if (cutoff === 'input') {
-    const content = 'Needs your input in LibreChat: <' + continuation.href + '>';
+    const content = 'Needs your input in xfrogz: <' + continuation.href + '>';
     if (content.length > 2000)
       throw new RangeError('Discord continuation URL exceeds the message limit');
     return { content };
@@ -124,8 +124,8 @@ export function discordAskAnswer(
   const tooLarge = escaped.length > 2000 && Buffer.byteLength(escaped) > attachmentLimit;
   let note = '';
   if (cutoff === 'artifact') note = 'The answer includes a file or image: ';
-  else if (cutoff) note = 'Continuing in LibreChat: ';
-  else if (tooLarge) note = 'Full answer in LibreChat: ';
+  else if (cutoff) note = 'Continuing in xfrogz: ';
+  else if (tooLarge) note = 'Full answer in xfrogz: ';
   const footer = note ? (escaped ? '\n\n' : '') + note + '<' + continuation.href + '>' : '';
   const budget = 2000 - footer.length;
   if (budget <= 1) throw new RangeError('Discord continuation URL exceeds the message limit');

@@ -33,7 +33,7 @@ describe.each([false, true])('Discord answer visibility public=%s', (visible) =>
       pendingOAuthPrompts: [{ authURL: 'private', serverName: 'hidden' }],
     });
     expect(await generation.answer(receipt, 'owner', 'https://chat.test', false)).toEqual({
-      content: 'Needs your input in LibreChat: <' + url + '>',
+      content: 'Needs your input in xfrogz: <' + url + '>',
     });
     expect(resume).toHaveBeenCalledWith('stream', 20);
   });
@@ -85,7 +85,7 @@ describe.each([false, true])('Discord answer visibility public=%s', (visible) =>
         metadata: { userId: 'owner', pendingAction: { type } },
       });
       expect(await generation.answer(receipt, 'owner', 'https://chat.test', false)).toEqual({
-        content: 'Needs your input in LibreChat: <' + url + '>',
+        content: 'Needs your input in xfrogz: <' + url + '>',
       });
       expect(message).not.toHaveBeenCalled();
     },
@@ -93,7 +93,7 @@ describe.each([false, true])('Discord answer visibility public=%s', (visible) =>
   it('lets the same conversation finish after cutoff', async () => {
     job.mockResolvedValueOnce({ status: 'running', createdAt: 20, metadata: { userId: 'owner' } });
     expect(await generation.answer(receipt, 'owner', 'https://chat.test', true)).toEqual({
-      content: 'Continuing in LibreChat: <' + url + '>',
+      content: 'Continuing in xfrogz: <' + url + '>',
     });
     message.mockResolvedValue({
       conversationId,
@@ -177,7 +177,7 @@ describe.each([false, true])('Discord answer visibility public=%s', (visible) =>
     expect(saved.responseMessageId).toBeUndefined();
     const expectedUrl = 'https://chat.test/c/' + saved.conversationId;
     expect(await host.answer(saved, 'owner', 'https://chat.test', false)).toEqual({
-      content: 'Continuing in LibreChat: <' + expectedUrl + '>',
+      content: 'Continuing in xfrogz: <' + expectedUrl + '>',
     });
     await host.stop(saved, 'owner');
     expect(job).not.toHaveBeenCalled();
@@ -225,7 +225,7 @@ describe.each([false, true])('Discord answer visibility public=%s', (visible) =>
     expect(saved.responseMessageId).toBeUndefined();
     const expectedUrl = 'https://chat.test/c/' + saved.conversationId;
     expect(await host.answer(saved, 'owner', 'https://chat.test', false)).toEqual({
-      content: 'Continuing in LibreChat: <' + expectedUrl + '>',
+      content: 'Continuing in xfrogz: <' + expectedUrl + '>',
     });
     await host.stop(saved, 'owner');
     expect(job).not.toHaveBeenCalled();

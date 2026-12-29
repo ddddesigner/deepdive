@@ -221,7 +221,7 @@ describe.each(['standalone', 'replica set'])(
         replaced: true as const,
       };
       const expectedLink =
-        'Continuing in LibreChat: <https://chat.test/c/' + receipt.conversationId + '>';
+        'Continuing in xfrogz: <https://chat.test/c/' + receipt.conversationId + '>';
       ask.authorize.mockResolvedValue(owner);
       ask.generation.start.mockResolvedValue(replacedReceipt);
       ask.generation.answer.mockResolvedValue({ content: expectedLink });

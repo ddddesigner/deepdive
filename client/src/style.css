@@ -650,7 +650,9 @@ html[data-input-modality='pointer']
     textarea
   ):is(:focus, :focus-visible) {
   outline: none !important;
-  box-shadow: none !important;
+  /* A sign-in field covers the browser's autofill color with an inset shadow (Field.css), so it
+     keeps that shadow here; dropping it would turn an autofilled field white on focus. */
+  box-shadow: var(--lc-autofill-mask, none) !important;
 }
 
 html[data-input-modality='keyboard']

@@ -83,7 +83,7 @@ function OwnedLink({
   api,
   accountLabel,
   agentLabel,
-  appTitle = 'LibreChat',
+  appTitle = 'xfrogz',
   principalKey,
   ticket: suppliedTicket,
   onTicketResult,
