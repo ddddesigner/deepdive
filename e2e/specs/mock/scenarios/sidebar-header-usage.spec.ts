@@ -226,7 +226,7 @@ test.describe('desktop rail', () => {
     await open(page, true, 6000);
     const rail = page.locator('aside [data-sidebar-labels]');
     const header = rail.locator('[data-sidebar-brand]').locator('..');
-    await expect(header.getByText('LibreChat')).toBeVisible();
+    await expect(header.getByText('xfrogz')).toBeVisible();
     const close = header.getByTestId('close-sidebar-button');
     await expect(close).toBeVisible();
     const market = page.getByTestId('nav-agents-marketplace-button');

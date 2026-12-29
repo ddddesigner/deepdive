@@ -138,7 +138,7 @@ for (const viewport of [
       await page.goto(appURL(baseURL, 'channels/link') + '#' + ticket);
       await expect(
         page.getByText(
-          '@sam_01 in Example Guild / #support is asking to link your LibreChat account Sam Owner.',
+          '@sam_01 in Example Guild / #support is asking to link your xfrogz account Sam Owner.',
         ),
       ).toBeVisible();
       await expect(
@@ -184,7 +184,7 @@ for (const viewport of [
       await expect(page.getByRole('alert')).toContainText(
         'The Discord account you are signed in to in this browser is not the one that ran /link.',
       );
-      await expect(page.getByRole('link', { name: 'Go to LibreChat' })).toBeVisible();
+      await expect(page.getByRole('link', { name: 'Go to xfrogz' })).toBeVisible();
       await axe(page);
       const mismatch = shot(`result-mismatch-${viewport.name}`);
       if (mismatch) await page.screenshot(mismatch);

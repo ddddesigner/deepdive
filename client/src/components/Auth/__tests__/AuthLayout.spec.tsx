@@ -282,11 +282,13 @@ describe('AuthLayout stability', () => {
     const custom = screen.getByRole('img', { name: /Northwind Auth Logo/i });
     expect(custom).toHaveAttribute('src', 'https://cdn.example.com/northwind.svg');
     expect(custom.parentElement).toHaveClass('h-10');
+    expect(custom).not.toHaveClass('dark:invert');
 
     fireEvent.error(custom);
 
     const bundled = screen.getByRole('img', { name: /Northwind Auth Logo/i });
     expect(bundled).toHaveAttribute('src', 'assets/logo.svg');
+    expect(bundled).toHaveClass('dark:invert');
 
     fireEvent.error(bundled);
 
@@ -297,14 +299,14 @@ describe('AuthLayout stability', () => {
     expect(fallback.parentElement).toHaveClass('h-10');
   });
 
-  test('defaults blank appTitle to LibreChat and never mounts an unsafe configured logo', () => {
+  test('defaults blank appTitle to xfrogz and never mounts an unsafe configured logo', () => {
     const { container } = setup({
       pathname: '/login',
       appTitle: '   ',
       interfaceConfig: { logo: { url: 'javascript:alert(1)' } },
     });
 
-    const logo = screen.getByRole('img', { name: /LibreChat Logo/i });
+    const logo = screen.getByRole('img', { name: /xfrogz Logo/i });
     expect(container.querySelectorAll('img')).toHaveLength(1);
     expect(logo).toHaveAttribute('src', 'assets/logo.svg');
   });
