@@ -5,7 +5,7 @@ import { useLocalize } from '~/hooks';
 import { cn } from '~/utils';
 
 /** Served with the app; shown when no logo is configured or the configured one fails to load. */
-export const DEFAULT_LOGO = 'assets/logo.svg';
+export const DEFAULT_LOGO = 'assets/xfrogz.svg';
 
 type LogoProps = {
   className?: string;

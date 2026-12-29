@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="client/public/assets/icon-192x192.png">
-    <img src="client/public/assets/logo.svg" height="192" alt="xfrogz logo">
+    <img src="client/public/assets/xfrogz.svg" height="192" alt="xfrogz logo">
   </picture>
   <h1 align="center">xfrogz</h1>
 </p>
